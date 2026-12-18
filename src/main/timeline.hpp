@@ -1,6 +1,6 @@
 /**
  * \file main/timeline.hpp
- * \brief The documentation of the timeline : allows to understand the different processes occuring 
+ * \brief The documentation of the timeline : allows to understand the different processes occuring
  * Copyright G Gronoff Sept 2009
  * Last Modification $Id: timeline.hpp 643 2009-10-01 12:56:29Z gronoff $
  *
@@ -10,10 +10,10 @@
 
 
 #ifndef TIMELINE_HPP
-#define TIMELINE
+#define TIMELINE_HPP
 
 /**
- * 
+ *
  * \page architecture_timeline Timeline
  *
  * These timelines allows you to understand the fundamental processes wich happen during the run of Trans++.
@@ -39,7 +39,7 @@
  * 				* Inits the neutral atmosphere
  * 				* Inits the neutral temperature
  * 				* Inits the Ionosphere model
- * 				* And launches the computation of the 
+ * 				* And launches the computation of the
  * 				  vertical column density.
  * 		  These actions are explained below.
  * 		- In main, we ask atmosphere to Compute:
@@ -52,7 +52,7 @@
  *
  *
  *
- * 
+ *
  *
  *
  *

@@ -1,4 +1,4 @@
-/** 
+/**
  * \file scixml.cpp
  * \brief Implements the scixml class
  * Copyright G Gronoff Sept 2009
@@ -304,7 +304,7 @@ unsigned XmlParameters::NbParams(TiXmlNode* vNode,std::string xPath,std::string 
 }
 
 std::string XmlParameters::GetKey(TiXmlNode* vNode,std::string xPath,std::string vParam,unsigned vNumber)
-{	
+{
 	xPath+="/attribute::"+vParam;
 	TinyXPath::xpath_processor xp_proc(vNode,xPath.c_str());
 	unsigned num=xp_proc.u_compute_xpath_node_set();
@@ -321,7 +321,7 @@ std::string XmlParameters::GetKey(TiXmlNode* vNode,std::string xPath,std::string
 
 
 std::string XmlParameters::GetKey(std::string xPath,std::string vParam,unsigned vNumber)
-{	
+{
 	xPath+="/attribute::"+vParam;
 	TinyXPath::xpath_processor xp_proc(mpDoc->RootElement(),xPath.c_str());
 	unsigned num=xp_proc.u_compute_xpath_node_set();
@@ -363,7 +363,7 @@ bool XmlParameters::KeyExists(TiXmlNode* vNode,std::string xPath,std::string vPa
 
 
 std::vector<std::string> XmlParameters::GetParamArray(std::string xPath,unsigned vNumber)
-{	
+{
 	vector<string> result;
 	std::string value=Elem(xPath,vNumber);
 	if(!MathString::LitToutString(value,result))
@@ -374,7 +374,7 @@ std::vector<std::string> XmlParameters::GetParamArray(std::string xPath,unsigned
 	return result;
 }
 std::deque<std::string> XmlParameters::GetParamDeQue(std::string xPath,unsigned vNumber)
-{	
+{
 	vector<string> result;
 	std::string value=Elem(xPath,vNumber);
 	if(!MathString::LitToutString(value,result))
@@ -447,7 +447,7 @@ bool XmlParameters::GetMCParams(TiXmlNode* vNode,std::string xPath,double & rPer
 		return false;
 	}
 	/// Check if locally activated
-	if(!NbParams(vNode,xPath,"setMC",vNumber)>0)
+	if(NbParams(vNode,xPath,"setMC",vNumber)==0)
 	{
 		return false;
 	}
@@ -455,7 +455,7 @@ bool XmlParameters::GetMCParams(TiXmlNode* vNode,std::string xPath,double & rPer
 	{
 		return false;
 	}
-	if(!NbParams(vNode,xPath,vUncertaintyKeyName,vNumber)>0)
+	if(NbParams(vNode,xPath,vUncertaintyKeyName,vNumber)==0)
 	{
 		if(vUncertaintyKeyName=="uncertainty")
 		{
@@ -494,7 +494,7 @@ bool XmlParameters::GetMCParams(std::string xPath,double & rPercent,double&rRang
 		return false;
 	}
 	/// Check if locally activated
-	if(!NbParams(xPath,"setMC",vNumber)>0)
+	if(NbParams(xPath,"setMC",vNumber)==0)
 	{
 		return false;
 	}
@@ -502,7 +502,7 @@ bool XmlParameters::GetMCParams(std::string xPath,double & rPercent,double&rRang
 	{
 		return false;
 	}
-	if(!NbParams(xPath,vUncertaintyKeyName,vNumber)>0)
+	if(NbParams(xPath,vUncertaintyKeyName,vNumber)==0)
 	{
 		if(vUncertaintyKeyName=="uncertainty")
 		{
@@ -571,7 +571,7 @@ XmlParameters* XmlParameters::AttachFileParameter(std::string vFilename)
 //	cout<<"Nouveau fichier"<<endl;
 	//Throw an exception if there is a problem here...
 	XmlParameters* newparam=new XmlParameters(vFilename);
-	
+
 	XmlParameters::mFileOpenList.push_back(vFilename);
 	XmlParameters::mParamMap[vFilename]=newparam;
 	XmlParameters::mOpenedMap[vFilename]=1;
@@ -606,6 +606,3 @@ bool XmlParameters::DoINeedAGarbageCollector()
 	}
 	return false;
 }
-
-
-

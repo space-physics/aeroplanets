@@ -96,7 +96,7 @@ namespace MathFunction
 			resid=nabs(hsave-hnu);
 			scal=nmin( nabs(hsave),nabs(hnu));
 			hsave=hnu;
-			if (!scal==0)
+			if (scal!=0)
 			{
 				resid=resid/scal;
 			}

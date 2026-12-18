@@ -207,7 +207,7 @@ ublas::vector<double> Emit::GetVER(const int vPos)
 	{
 		return mColEmitphcm_3s_1;
 	}//else
-	if(! mLambdanm.size()>vPos)
+	if(static_cast<std::size_t>(vPos)>=mLambdanm.size())
 	{
 		Error err("GetVER","Position not found","The emission number "+ntostr(vPos)+" was not found for your species "+mEmittingSpecie.StandardName()+" and at the position "+ntostr(vPos)+" (Check the position before!)");
 		throw err;
@@ -232,7 +232,7 @@ ublas::vector<double> Emit::GetLimb(const int vPos)
 		return mProfileIntegratedR;
 	}
 	//else
-	if(! mLambdanm.size()>vPos)
+	if(static_cast<std::size_t>(vPos)>=mLambdanm.size())
 	{
 		Error err("GetVER","Position not found","The emission number "+ntostr(vPos)+" was not found for your species "+mEmittingSpecie.StandardName());
 		throw err;
