@@ -287,30 +287,32 @@ C
       LOGICAL LYRCUT, PASS1,pass2,linear
       INTEGER IPVT( NNLYRI ), LAYRU( MXULV )
 CAKYB
-      REAL*8    AMB( MI,MI ), APB( MI,MI ), ARRAY( MXCMU,MXCMU ),  
-     $        B( NNLYRI ), BDR( MI,0:MI ), BEM( MI ),  
-     $        CBAND( MI9M2,NNLYRI ), CC( MXCMU,MXCMU ), CMU( MXCMU ),  
+      REAL*8    AMB( MI,MI ), APB( MI,MI ), ARRAY( MXCMU,MXCMU ),
+     $        BDR( MI,0:MI ), BEM( MI ),
+     $        CC( MXCMU,MXCMU ), CMU( MXCMU ),
      $        CWT( MXCMU ), EMU( MXUMU ), EVAL( MI ),
      $        EVECC( MXCMU, MXCMU ), EXPBEA( 0:MXCLY ), FLYR( MXCLY ),
-     $        FLDN( MXULV ), FLDIR( MXULV ), GL( 0:MXCMU,MXCLY ),
-     $        GC( MXCMU,MXCMU,MXCLY ), GU( MXUMU,MXCMU,MXCLY ),
-     $        HLPR( 0:MXCMU ), KK( MXCMU,MXCLY ), LL( MXCMU,MXCLY ),
+     $        FLDN( MXULV ), FLDIR( MXULV ),
+     $        HLPR( 0:MXCMU ),
      $        OPRIM( MXCLY ), PHIRAD( MXPHI ), PSI0( MXCMU ),  
      $        PSI1(MXCMU), RMU( MXUMU,0:MI ), TAUC( 0:MXCLY ), 
-     $        TAUCPR( 0:MXCLY ), U0C( MXCMU,MXULV ), UTAUPR( MXULV ),
-     $        UUM( MXUMU,MXULV,0:MXCMU ), WK( MXCMU ), 
-     $        XR0( MXCMU, MXCLY ),XR1( MXCMU,MXCLY ), XRA( MXCLY), 
-     $        XR0U( MXUMU, MXCLY ),XR1U( MXUMU,MXCLY ), XRAU( MXCLY), 
+     $        TAUCPR( 0:MXCLY ), UTAUPR( MXULV ), WK( MXCMU ),
+     $        XRA( MXCLY), XRAU( MXCLY),
      $        YLM0( 0:MXCMU ), YLMC( 0:MXCMU,MXCMU ),
-     $        YLMU( 0:MXCMU,MXUMU ), Z( NNLYRI ), Z0( MXCMU ), 
-     $        Z0U( MXUMU,MXCLY ), Z1( MXCMU ),  ZA(MXCLY), 
-     $        Z1U( MXUMU,MXCLY ), ZJ( MXCMU ), 
-     $        ZZ( MXCMU,MXCLY ), ZPLK0( MXCMU,MXCLY ),
-     $        ZPLK1( MXCMU,MXCLY ), ZPLKA(MXCLY), ZBEAM( MXUMU,MXCLY ) 
+     $        YLMU( 0:MXCMU,MXUMU ), Z0( MXCMU ),
+     $        Z1( MXCMU ), ZA(MXCLY), ZJ( MXCMU ), ZPLKA(MXCLY)
 C
       real*8  dARRAY( MXCMU,mxcmu ),dWK(mxcmu),
      .          dzj(mxcmu),dz0(mxcmu),dz1(mxcmu)
-      real*8 dCBAND( MI9M2,NNLYRI ),dZ( NNLYRI ),dB( NNLYRI )
+      double precision, allocatable :: B(:), CBAND(:,:), GL(:,:)
+      double precision, allocatable :: GC(:,:,:), GU(:,:,:)
+      double precision, allocatable :: KK(:,:), LL(:,:), U0C(:,:)
+      double precision, allocatable :: UUM(:,:,:), XR0(:,:), XR1(:,:)
+      double precision, allocatable :: XR0U(:,:), XR1U(:,:), Z(:)
+      double precision, allocatable :: Z0U(:,:), Z1U(:,:), ZZ(:,:)
+      double precision, allocatable :: ZPLK0(:,:), ZPLK1(:,:)
+      double precision, allocatable :: ZBEAM(:,:), dCBAND(:,:)
+      double precision, allocatable :: dZ(:), dB(:)
 c
       real*8   AAD( MI,MI ), EVALD( MI ) , EVECCD( MI,MI ),
      $                   WKD( MXCMU )
@@ -318,6 +320,18 @@ C
       SAVE  PASS1, pi, epsil, rpd, exptest
       DATA  PASS1 / .TRUE. /pass2/.true./
 C
+C     Large work arrays are allocated off the process stack.
+      allocate( B(NNLYRI), CBAND(MI9M2,NNLYRI),
+     &          GL(0:MXCMU,MXCLY), GC(MXCMU,MXCMU,MXCLY),
+     &          GU(MXUMU,MXCMU,MXCLY), KK(MXCMU,MXCLY),
+     &          LL(MXCMU,MXCLY), U0C(MXCMU,MXULV),
+     &          UUM(MXUMU,MXULV,0:MXCMU),
+     &          XR0(MXCMU,MXCLY), XR1(MXCMU,MXCLY),
+     &          XR0U(MXUMU,MXCLY), XR1U(MXUMU,MXCLY),
+     &          Z(NNLYRI), Z0U(MXUMU,MXCLY), Z1U(MXUMU,MXCLY),
+     &          ZZ(MXCMU,MXCLY), ZPLK0(MXCMU,MXCLY),
+     &          ZPLK1(MXCMU,MXCLY), ZBEAM(MXUMU,MXCLY),
+     &          dCBAND(MI9M2,NNLYRI), dZ(NNLYRI), dB(NNLYRI) )
 C
 
 c      write(*,*)'testgg2 SRC(8,7)',SRC(8,7),SRC(89,7)
