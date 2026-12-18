@@ -1,0 +1,51 @@
+name: ci_linux
+
+env:
+  CMAKE_BUILD_TYPE: Release
+  CMAKE_GENERATOR: Ninja
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+
+on:
+  push:
+    paths:
+      - "**.f90"
+      - "**.f"
+      - "**.cpp"
+      - "**.txt"
+      - "**.cmake"
+      - ".github/workflows/ci.yml"
+  pull_request:
+
+  workflow_dispatch:
+
+# avoid wasted runs
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+
+jobs:
+
+  core:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.10'
+
+    - name: Install packages (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt update -yq
+        sudo apt install -yq --no-install-recommends liblapack-dev libboost-filesystem-dev libboost-regex-dev
+
+    - name: Install packages (macOS)
+      if: runner.os == 'macOS'
+      run: brew install lapack boost
+
+    - run: ctest --workflow default

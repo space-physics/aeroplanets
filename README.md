@@ -1,7 +1,6 @@
 # Aeroplanets / Trans++: C++ implementation of the Trans* programs.
 
-![linux](https://github.com/space-physics/aeroplanets/workflows/ci_linux/badge.svg)
-![mac](https://github.com/space-physics/aeroplanets/workflows/ci_mac/badge.svg)
+[![ci](https://github.com/space-physics/aeroplanets/actions/workflows/ci.yml/badge.svg)](https://github.com/space-physics/aeroplanets/actions/workflows/ci.yml)
 
 Aeroplanets is by
 [Guillaume Gronoff](https://scholar.google.com/citations?user=e2RfvmYAAAAJ)
@@ -56,34 +55,29 @@ Aeroplanets was described in Section 2 of [JGRSP 2012](https://agupubs.onlinelib
 
 The build system is CMake.
 
-* Mac: NOTE: at the moment this might have regex.hpp error, I don't have access to MacOS for now.
+* Homebrew (macOS, Linux)
 
     ```sh
-    brew install cmake gcc boost lapack
+    brew install boost lapack
 
     brew install doxygen  # optional
     ```
-* Linux
+* Linux (system package manager)
 
     ```sh
-    apt install g++ gfortran liblapack-dev libboost-filesystem-dev libboost-regex-dev
+    apt install liblapack-dev libboost-filesystem-dev libboost-regex-dev
 
     apt install doxygen graphviz  # optional
     ```
-* Windows: use [MSYS2](http://localhost:1313/install-msys2-windows/) or [Windows Subsystem for Linux](https://www.scivision.dev/install-windows-subsystem-for-linux/)
+* Windows: suggeest [Windows Subsystem for Linux](https://www.scivision.dev/install-windows-subsystem-for-linux/)
 
 Plotting uses Python and Matplotlib.
 
 ## Build
 
 ```sh
-cmake -B build
-
-cmake --build build
+cmake --workflow build
 ```
-
-Compilation can use a few GB of RAM.
-if this becomes an issue, try using `cmake -B build -G Ninja` or if you don't have Ninja, specify `cmake --build build -j1`
 
 ## Usage
 

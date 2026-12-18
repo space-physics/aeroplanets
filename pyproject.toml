@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeroplanets"
+version = "1.0.0"
+description = "1-D ionosphere particle penetration simulation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["COPYING"]
+keywords = ["ionosphere", "aurora"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = [
+  "numpy",
+  "xarray",
+]
+
+[project.optional-dependencies]
+tests = [
+  "pytest",
+  "mypy",
+]
+plot = [
+  "matplotlib",
+]
+
+[project.urls]
+Homepage = "https://github.com/scivision/aeroplanets"
+
+[tool.mypy]
+ignore_missing_imports = true
+strict_optional = false
+allow_redefinition = true

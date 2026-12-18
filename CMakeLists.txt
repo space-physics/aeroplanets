@@ -1,12 +1,11 @@
-cmake_minimum_required (VERSION 3.15...3.21)
+cmake_minimum_required (VERSION 3.20...4.5)
 
 project(trans++
 LANGUAGES C CXX Fortran)
+
 enable_testing()
 
 include(cmake/compilers.cmake)
-
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules)
 
 find_package(LAPACK REQUIRED)
 

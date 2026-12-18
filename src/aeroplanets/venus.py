@@ -1,5 +1,4 @@
 import numpy as np
-import numpy.f2py
 import xarray
 from pathlib import Path
 

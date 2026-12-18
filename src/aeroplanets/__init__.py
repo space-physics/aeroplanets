@@ -1,7 +1,6 @@
 import logging
 from pathlib import Path
 import numpy as np
-from typing import List, Tuple
 import xarray
 import xml.etree.ElementTree as etree
 from datetime import datetime, timedelta
@@ -9,7 +8,7 @@ from datetime import datetime, timedelta
 from . import venus  # noqa: F401
 
 
-def filefind(path: Path) -> List[Path]:
+def filefind(path: Path) -> list[Path]:
     EXT = ('*.dat', '*.out')
     """find all data files in directory"""
     path = Path(path).expanduser()
@@ -53,7 +52,7 @@ def loadaeroout(fn: Path, arr: xarray.Dataset) -> xarray.Dataset:
     return arr
 
 
-def xmlparam(fn: Path) -> Tuple[datetime, dict]:
+def xmlparam(fn: Path) -> tuple[datetime, dict]:
     """read data from simulation XML input file"""
     if not isinstance(fn, (str, Path)):
         raise ValueError('must specify simulation configuration .xml file')
