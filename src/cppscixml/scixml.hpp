@@ -13,13 +13,7 @@
 #include <math/mathfunction.hpp>
 #include <tinyxpath/xpath_static.h>
 #include <string>
-#if BOOST_VERSION < 103500
-	#include <boost/filesystem/convenience.hpp>
-#else
-	#include <boost/filesystem.hpp>
-#endif
-#include <boost/filesystem/operations.hpp>
-#include <boost/filesystem/path.hpp>
+#include <filesystem>
 #include "error.hpp"
 
 
@@ -72,7 +66,7 @@ using namespace ggfileutils;
  * \ingroup file_utils
  * \~english Class to work with xml files. Allows to retrieve values...
  *
- * \~francais Classe pour travailler avec les fichiers xml: 
+ * \~francais Classe pour travailler avec les fichiers xml:
  *permet de récupérer des tableaux, et des valeurs
  */
 class XmlParameters
@@ -155,7 +149,7 @@ class XmlParameters
 			{
 				double factor = 0;
 				ApplyMC(factor,-1,1.);// We use a normal law, centered at 0, with sigma = 1
-			
+
 				if(vbIsRange)
 				{
 					for(size_t i =0; i < rValue.size(); ++i)
@@ -242,7 +236,7 @@ class XmlParameters
 		/**
 		 * The constructor : needs our file
 		 * \param vFilename : the file to analyse with the xml parser
-		 */ 
+		 */
 		XmlParameters(std::string vFilename);
 
 		/**
@@ -402,7 +396,7 @@ class XmlParameters
 		   get_value -> template int double...)
 		   get_array -> template int double...
 		   get_nkey -> template int double
-		   get_key -> 
+		   get_key ->
 		   */
 
 
@@ -429,7 +423,7 @@ class XmlParameters
 		 * Get the value of the key param
 		 * \param xPath : the path where the param is. No / at the end
 		 * \param vParam : the parameter
-		 * \param  vNumber : the number, 0 by default. 
+		 * \param  vNumber : the number, 0 by default.
 		 */
 		std::string GetKey(std::string xPath,std::string vParam,unsigned vNumber=0);
 		/**
@@ -437,7 +431,7 @@ class XmlParameters
 		 \param vNode : the origine node
 		 * \param xPath : the path where the param is. No / at the end
 		 * \param vParam : the parameter
-		 * \param  vNumber : the number, 0 by default. 
+		 * \param  vNumber : the number, 0 by default.
 		 */
 		std::string GetKey(TiXmlNode* vNode,std::string xPath,std::string vParam,unsigned vNumber=0);
 
@@ -587,7 +581,7 @@ class XmlParameters
 
 
 		/**
-		 * get a value into 1D array 
+		 * get a value into 1D array
 		 * \param xPath : the path to the key
 		 * \param  rResult : The result, vector<numerical> (it is a template function)
 		 * \param vNumber : the number of the  xpath
@@ -638,7 +632,7 @@ class XmlParameters
 		}
 
 		/**
-		 * get a value into 1D array 
+		 * get a value into 1D array
 		 * \param vNode : the origine node
 		 * \param xPath : the path to the key
 		 * \param  rResult : The result, vector<numerical> (it is a template function)
@@ -729,7 +723,7 @@ class XmlParameters
 
 		/**
 		 * Get a 2D array. The fact parameter is valid, but not the MC.
-		 * The number of the column should be put after the fact, example fact0=14 fact1=12 
+		 * The number of the column should be put after the fact, example fact0=14 fact1=12
 		 * \param xPath : the path to the key
 		 * \param  rResu : The result, vector<vector<numerical>> (it is a template function)
 		 * \param vNumber : the number of the  xpath
@@ -791,7 +785,7 @@ class XmlParameters
 
 		/**
 		 * Get a 2D array. The fact parameter is valid, but not the MC.
-		 * The number of the column should be put after the fact, example fact0=14 fact1=12 
+		 * The number of the column should be put after the fact, example fact0=14 fact1=12
 		 * \param vNode : the origine node
 		 * \param xPath : the path to the key
 		 * \param  rResu : The result, vector<vector<numerical>> (it is a template function)
@@ -897,7 +891,7 @@ class XmlParameters
 		 * This is not the supidest solution in fact!!! Because
 		 * we are used of destroying at the end, and there is no
 		 * problem to know if another process uses, or not, the file pointer!
-		 * 
+		 *
 		 * The second solution is to use a pre-defined politic of pointer destruction... Great on the paper (whaaa la super traduction), but in reality, which politic I used last time? (Especially true if you have several projects with different politics in parallel).
 		 *
 		 * The third solution is to copy the pointer without deleting it, and to use a garbage collector to do the deleting work (I do not think, the GC does it...). Welcome to the java world ;-). Modern garbage collectors does not suffer from their ancestors problems, and sometimes, they are more efficient than hand freeing memory!
@@ -939,7 +933,7 @@ class XmlParameters
 		 * Please note that this is a static function
 		 */
 		static XmlParameters* AttachFileParameter(std::string vFilename);
-		/** Allows to detach the pointer to the parameter file. 
+		/** Allows to detach the pointer to the parameter file.
 		 * if no more class is attached, the pointer is destroyed
 		 * Please note that this is NOT a static function...
 		 */

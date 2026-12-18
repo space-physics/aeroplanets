@@ -11,7 +11,7 @@
 #include "scixml.hpp"
 using namespace std;
 
-namespace fs = boost::filesystem;
+namespace fs = std::filesystem;
 #include <boost/version.hpp>
 
 namespace ggfileutils

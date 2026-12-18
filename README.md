@@ -65,7 +65,7 @@ The build system is CMake.
 * Linux (system package manager)
 
     ```sh
-    apt install liblapack-dev libboost-filesystem-dev libboost-regex-dev
+    apt install liblapack-dev libboost-regex-dev
 
     apt install doxygen graphviz  # optional
     ```

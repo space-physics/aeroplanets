@@ -42,7 +42,7 @@ jobs:
       if: runner.os == 'Linux'
       run: |
         sudo apt update -yq
-        sudo apt install -yq --no-install-recommends liblapack-dev libboost-filesystem-dev libboost-regex-dev
+        sudo apt install -yq --no-install-recommends liblapack-dev libboost-regex-dev
 
     - name: Install packages (macOS)
       if: runner.os == 'macOS'
