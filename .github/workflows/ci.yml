@@ -48,4 +48,4 @@ jobs:
       if: runner.os == 'macOS'
       run: brew install lapack boost
 
-    - run: ctest --workflow default
+    - run: cmake --workflow default

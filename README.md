@@ -69,7 +69,7 @@ The build system is CMake.
 
     apt install doxygen graphviz  # optional
     ```
-* Windows: suggeest [Windows Subsystem for Linux](https://www.scivision.dev/install-windows-subsystem-for-linux/)
+* Windows: suggeest [Windows Subsystem for Linux](https://www.scivision.dev/install-windows-subsystem-for-linux/) or [MSYS2](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-boost)
 
 Plotting uses Python and Matplotlib.
 

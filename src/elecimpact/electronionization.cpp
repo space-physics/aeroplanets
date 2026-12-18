@@ -10,10 +10,11 @@
  */
 
 #include "electronionization.hpp"
+#include <boost/timer/progress_display.hpp>
+#include <ctime>
+
 using namespace std;
-using boost::timer;
-using boost::progress_timer;
-using boost::progress_display;
+using boost::timer::progress_display;
 
 
 ElectronImpactIonization::ElectronImpactIonization(XmlParameters* pParam,ublas::vector<double>* vpElectronDensitycm_3,ublas::vector<double>* vpElectronTemperatureK,ublas::vector<double>* vpAltGridKm): mpParameter(pParam),mpElectronDensitycm_3(vpElectronDensitycm_3),mpElectronTemperatureK(vpElectronTemperatureK),mpAltGridKm(vpAltGridKm)
@@ -858,7 +859,7 @@ void ElectronImpactIonization::ComputeElectronImpact(std::deque<Specie*> vSp,
 	*/
 
 	// We start a timer here
-	timer t0;
+	const std::clock_t t0 = std::clock();
 
 	// We start a progress display
 	//Log::SetPriority(Log::INFO);
@@ -921,7 +922,7 @@ void ElectronImpactIonization::ComputeElectronImpact(std::deque<Specie*> vSp,
 	   jfs.close();
 	   */	
 	//Log::SetPriority(Log::INFO,"ComputeIonization");
-	Log::mI<<"Loop execution time : "<<t0.elapsed()<<endl;
+	Log::mI<<"Loop execution time : "<<double(std::clock() - t0) / CLOCKS_PER_SEC<<endl;
 	/*
 	   Log::mL<<"The intensity"<<endl;
 	   for(unsigned n=0;n<nen-1;++n)

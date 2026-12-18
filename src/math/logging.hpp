@@ -24,7 +24,6 @@
 #include <boost/numeric/ublas/matrix_proxy.hpp>
 #include <boost/numeric/ublas/io.hpp>
 #include <boost/multi_array.hpp> // Test multi-array
-#include <boost/progress.hpp>
 
 // usage of smart pointers now
 #include <boost/shared_ptr.hpp>

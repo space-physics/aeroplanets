@@ -1,9 +1,9 @@
 #include "proton.hpp"
+#include <boost/timer/progress_display.hpp>
+
 using namespace std;
 typedef std::deque<Specie* >::iterator SpecIt;
-using boost::timer;
-using boost::progress_timer;
-using boost::progress_display;
+using boost::timer::progress_display;
 
 #define PGRID (*(mpProtFlux->mpGrideV))
 #define SIGE( i , k , h ) ( h == 0 ? ((vSp[ k ])->mpProtCrs)->mTotExcitationCrscm2[ i ] : ((vSp[ k ])->mpHCrs)->mTotExcitationCrscm2[ i ] )
@@ -807,8 +807,6 @@ void ProtonHydrogenTransport::Transport()
 		++loop;
 		ecart = 0;
 		cout<<" Loop number "<< loop <<" (maximum: "<<loop_max<<")"<<" order "<<order<<endl;
-		// We start a timer here
-		timer t0;
 		progress_display loop_disp(nalt * 2,cout,"\n Proton Flux Loop ","                   ","                   ");
 
 		ublas::vector<double> oldout_flux(PGRID.size() * mNbAngle);
